@@ -293,16 +293,31 @@ export const fullDrinkSite: SiteProfile = {
       icon: 'review',
     },
   ],
-  transfer: {
-    text: [
-      'Inversiones DYV SPA',
-      'RUT: 77.306.791-0',
-      'Banco Santander',
-      'Cuenta Corriente',
-      'N°83900997',
-      'fulldrinklicores@gmail.com',
-    ].join('\n'),
-  },
+  transfer: [
+    {
+      label: 'Copiar datos sucursal Juan de Dios Rivera',
+      logo: '/bank-logos/santander.png',
+      text: [
+        'Inversiones DYV SPA',
+        'RUT: 77.306.791-0',
+        'Banco Santander',
+        'Cuenta Corriente',
+        'N°83900997',
+        'fulldrinklicores@gmail.com',
+      ].join('\n'),
+    },
+    {
+      label: 'Copiar datos sucursal San Pedro de la Paz',
+      logo: '/bank-logos/bci.png',
+      text: [
+        'Inversiones DYV SpA',
+        'RUT 77.306.791-0',
+        'Banco BCI',
+        'Cuenta Corriente N° 32799233',
+        'fulldrinksp@gmail.com',
+      ].join('\n'),
+    },
+  ],
 };
 
 export const stratoBeerHouseSite: SiteProfile = {

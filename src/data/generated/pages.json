@@ -1241,6 +1241,8 @@
                     "href": "https://www.instagram.com/fulldrink.licores/",
                     "copyText": null,
                     "logo": null,
+                    "fileKind": null,
+                    "opensInNewTab": null,
                     "isDisabled": false
                 },
                 {
@@ -1251,6 +1253,8 @@
                     "href": "https://search.google.com/local/writereview?placeid=ChIJQQP_Y_W1aZYRJLhvrcY8_h0",
                     "copyText": null,
                     "logo": null,
+                    "fileKind": null,
+                    "opensInNewTab": null,
                     "isDisabled": false
                 },
                 {
@@ -1261,6 +1265,20 @@
                     "href": "https://search.google.com/local/writereview?placeid=ChIJk3_OHADJaZYRQeRKKtVx7v8",
                     "copyText": null,
                     "logo": null,
+                    "fileKind": null,
+                    "opensInNewTab": null,
+                    "isDisabled": false
+                },
+                {
+                    "type": "transferencia",
+                    "name": null,
+                    "icon": "contact",
+                    "label": "Copiar datos sucursal San Pedro de la Paz",
+                    "href": null,
+                    "copyText": "Inversiones DYV SpA\nRUT 77.306.791-0\nBanco BCI\nCuenta Corriente N° 32799233\nfulldrinksp@gmail.com",
+                    "logo": "/bank-logos/bci.png",
+                    "fileKind": null,
+                    "opensInNewTab": null,
                     "isDisabled": false
                 }
             ],

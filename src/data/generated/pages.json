@@ -1280,6 +1280,18 @@
                     "fileKind": null,
                     "opensInNewTab": null,
                     "isDisabled": false
+                },
+                {
+                    "type": "transferencia",
+                    "name": null,
+                    "icon": "contact",
+                    "label": "Copiar datos sucursal Juan de Dios Rivera",
+                    "href": null,
+                    "copyText": "Inversiones DYV SPA\nRUT: 77.306.791-0\nBanco Santander\nCuenta Corriente\nN°83900997\nfulldrinklicores@gmail.com",
+                    "logo": "/bank-logos/santander.png",
+                    "fileKind": null,
+                    "opensInNewTab": null,
+                    "isDisabled": false
                 }
             ],
             "colors": {

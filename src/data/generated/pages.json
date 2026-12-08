@@ -7403,6 +7403,91 @@
                 "buttonText": "#ffffff",
                 "accent": "#111827"
             }
+        },
+        {
+            "slug": "santo-antojo",
+            "name": "Santo Antojo",
+            "tagline": null,
+            "description": "Sándwiches, lomitos, completos y sushi. Sabores que alegran tu día.",
+            "theme": "comercio",
+            "typography": "inter",
+            "logo": "/generated/logos/santo-antojo.jpg",
+            "logoAlt": "Logo de Santo Antojo",
+            "logoLayout": "round",
+            "logoWidth": 160,
+            "favicon": "/generated/logos/santo-antojo.jpg",
+            "footer": "",
+            "highlights": [
+                {
+                    "id": "location",
+                    "icon": "location",
+                    "label": "Ubicación",
+                    "value": "Ongolmo 1798 esquina Ejército, Concepción"
+                }
+            ],
+            "contactDetails": [
+                {
+                    "label": "+56945070799",
+                    "href": "tel:+56945070799"
+                }
+            ],
+            "links": [
+                {
+                    "type": "whatsapp",
+                    "name": null,
+                    "icon": "whatsapp",
+                    "label": "Haz tu pedido por WhatsApp",
+                    "href": "https://wa.me/56945070799",
+                    "copyText": null,
+                    "logo": null,
+                    "fileKind": null,
+                    "opensInNewTab": null,
+                    "isDisabled": false
+                },
+                {
+                    "type": "menu",
+                    "name": null,
+                    "icon": "book",
+                    "label": "Ver menú",
+                    "href": "/generated/menus/santo-antojo/0ba85dca-5c67-4fc4-b776-e10743d87e4e.jpg",
+                    "copyText": null,
+                    "logo": null,
+                    "fileKind": "image",
+                    "opensInNewTab": true,
+                    "isDisabled": false
+                },
+                {
+                    "type": "instagram",
+                    "name": null,
+                    "icon": "instagram",
+                    "label": "Síguenos en Instagram",
+                    "href": "https://www.instagram.com/santoantojocentro/",
+                    "copyText": null,
+                    "logo": null,
+                    "fileKind": null,
+                    "opensInNewTab": null,
+                    "isDisabled": false
+                },
+                {
+                    "type": "review",
+                    "name": null,
+                    "icon": "review",
+                    "label": "Déjanos una reseña",
+                    "href": "https://search.google.com/local/writereview?placeid=ChIJaVDqXbe1aZYR3bV0RNoqqnA",
+                    "copyText": null,
+                    "logo": null,
+                    "fileKind": null,
+                    "opensInNewTab": null,
+                    "isDisabled": false
+                }
+            ],
+            "colors": {
+                "background": "#000000",
+                "text": "#ffffff",
+                "button": "#ffd21f",
+                "buttonText": "#111827",
+                "accent": "#ffd21f"
+            }
         }
     ]
 }

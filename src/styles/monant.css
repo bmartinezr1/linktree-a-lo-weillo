@@ -176,7 +176,7 @@ body.theme-monant .service-ask-static {
 body.theme-monant a.service-ask-static { text-decoration: none; cursor: pointer; }
 body.theme-monant a.service-ask-static:hover { background: var(--m-bg-2); }
 body.theme-monant .service-ask-static .ask-icon, body.theme-monant .service-ask-static svg { width: 16px; height: 16px; flex: none; }
-body.theme-monant .services-cta { display: flex; justify-content: center; margin-top: 4px; }
+body.theme-monant .services-cta { display: flex; justify-content: center; gap: 10px; margin-top: 4px; }
 body.theme-monant .services-cta .service-ask-static { padding: 9px 20px; font-size: 15px; background: var(--m-card); border: 1px solid rgba(217, 163, 155, .55); }
 
 /* Galería: carrusel horizontal de una línea */

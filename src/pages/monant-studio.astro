@@ -52,17 +52,16 @@ const instagram = panel?.links.find((link) => link.icon === 'instagram' && link.
                   {item.name}
                   {item.note && <small>{item.note}</small>}
                 </span>
-                {item.price ? (
-                  <span class="service-price">{item.price}</span>
-                ) : (
-                  <a class="service-ask-static" href={monantWhatsapp} target="_blank" rel="noopener noreferrer" aria-label="Consultar por WhatsApp"><span class="ask-icon" aria-hidden="true"><LinkIcon icon="whatsapp" /></span>Consultar</a>
-                )}
+                <span class="service-price">{item.price ?? 'Consultar'}</span>
               </li>
             ))}
           </ul>
         </div>
       ))}
-      <div class="services-cta"><a class="service-ask-static" href={instagram} target="_blank" rel="noopener noreferrer" aria-label="Consultar por Instagram"><span class="ask-icon" aria-hidden="true"><LinkIcon icon="instagram" /></span>Consultar</a></div>
+      <div class="services-cta">
+        <a class="service-ask-static" href={monantWhatsapp} target="_blank" rel="noopener noreferrer" aria-label="Consultar por WhatsApp"><span class="ask-icon" aria-hidden="true"><LinkIcon icon="whatsapp" /></span>WhatsApp</a>
+        <a class="service-ask-static" href={instagram} target="_blank" rel="noopener noreferrer" aria-label="Consultar por Instagram"><span class="ask-icon" aria-hidden="true"><LinkIcon icon="instagram" /></span>Instagram</a>
+      </div>
     </section>
     </dialog>
     <PhotoGrid photos={monantPhotos} id="monant-trabajos" />

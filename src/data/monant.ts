@@ -10,7 +10,7 @@ export const monantServices: MonantServiceGroup[] = [
   {
     title: 'Manicura',
     items: [
-      { name: 'Esmaltado permanente', price: '$10.000', note: 'Incluye un diseño' },
+      { name: 'Esmaltado permanente', price: '$10.000' },
       { name: 'Softgel', price: '$16.000' },
       { name: 'Polygel', price: '$20.000' },
       { name: 'Kapping gel', price: '$12.000' },
@@ -28,7 +28,7 @@ export const monantServices: MonantServiceGroup[] = [
   },
   {
     title: 'Pedicura',
-    items: [{ name: 'Pedicura', price: '$12.000', note: 'Incluye un diseño' }],
+    items: [{ name: 'Pedicura', price: '$12.000' }],
   },
   {
     title: 'Cejas',
@@ -39,7 +39,7 @@ export const monantServices: MonantServiceGroup[] = [
   },
   {
     title: 'También',
-    items: [{ name: 'Peluquería' }, { name: 'Pestañas' }],
+    items: [{ name: 'Peluquería' }, { name: 'Lifting de pestañas', price: '$15.000', note: 'Incluye botox, keratina y tinte' }],
   },
 ];
 

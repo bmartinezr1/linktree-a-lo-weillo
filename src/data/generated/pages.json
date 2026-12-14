@@ -7427,8 +7427,8 @@
             ],
             "contactDetails": [
                 {
-                    "label": "+56945070799",
-                    "href": "tel:+56945070799"
+                    "label": "+56920414643",
+                    "href": "tel:+56920414643"
                 }
             ],
             "links": [
@@ -7437,7 +7437,7 @@
                     "name": null,
                     "icon": "whatsapp",
                     "label": "Haz tu pedido por WhatsApp",
-                    "href": "https://wa.me/56945070799",
+                    "href": "https://wa.me/56920414643",
                     "copyText": null,
                     "logo": null,
                     "fileKind": null,
@@ -7449,10 +7449,10 @@
                     "name": null,
                     "icon": "book",
                     "label": "Ver menú",
-                    "href": "/generated/menus/santo-antojo/0ba85dca-5c67-4fc4-b776-e10743d87e4e.jpg",
+                    "href": "/santo-antojo/menu/",
                     "copyText": null,
                     "logo": null,
-                    "fileKind": "image",
+                    "fileKind": null,
                     "opensInNewTab": true,
                     "isDisabled": false
                 },

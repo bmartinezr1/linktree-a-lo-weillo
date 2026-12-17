@@ -18,6 +18,9 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
     <meta name="theme-color" content="#000000" />
     <link rel="icon" type="image/jpeg" href="/generated/logos/santo-antojo.jpg" />
     <link rel="canonical" href={canonicalUrl} />
+    <link rel="preconnect" href="https://www.canva.com" />
+    <link rel="preconnect" href="https://static.canva.com" crossorigin />
+    <link rel="dns-prefetch" href="https://media.canva.com" />
     <meta property="og:title" content="Menú | Santo Antojo" />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={new URL(ogImage, canonicalUrl)} />
@@ -30,16 +33,41 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#ffd21f" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
           Volver
         </a>
-        <a href={canvaView} target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#ffd21f" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" /></svg>
-          Ver en pantalla completa
-        </a>
+        <button type="button" id="fs">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
+          Pantalla completa
+        </button>
       </nav>
-      <div class="canva">
-        <iframe src={`${canvaView}?embed`} title="Menú de Santo Antojo" loading="eager" allowfullscreen allow="fullscreen"></iframe>
+      <div class="canva" id="canva">
+        <div class="loader" aria-hidden="true">
+          <img src="/generated/logos/santo-antojo.jpg" alt="" width="96" height="96" />
+          <span>Cargando menú…</span>
+        </div>
+        <iframe src={`${canvaView}?embed`} title="Menú de Santo Antojo" loading="eager" fetchpriority="high" allowfullscreen allow="fullscreen"></iframe>
+        <button type="button" class="close" id="fs-close" aria-label="Salir de pantalla completa">✕</button>
       </div>
+      <p class="hint">Desliza o usa las flechas del menú para cambiar de página.</p>
       <a class="order" href="https://wa.me/56920414643" target="_blank" rel="noopener noreferrer">Pedir por WhatsApp</a>
     </main>
+    <script>
+      const box = document.getElementById('canva')!;
+      const frame = box.querySelector('iframe')!;
+      frame.addEventListener('load', () => box.classList.add('ready'));
+      setTimeout(() => box.classList.add('ready'), 8000);
+      const open = () => {
+        box.classList.add('full');
+        document.body.style.overflow = 'hidden';
+        box.requestFullscreen?.().catch(() => {});
+      };
+      const close = () => {
+        box.classList.remove('full');
+        document.body.style.overflow = '';
+        if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      };
+      document.getElementById('fs')!.addEventListener('click', open);
+      document.getElementById('fs-close')!.addEventListener('click', close);
+      document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) close(); });
+    </script>
   </body>
 </html>
 
@@ -50,7 +78,17 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
   nav a { display: flex; align-items: center; gap: 6px; color: #ffd21f; }
   svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   p { text-align: center; font-size: 14px; color: #bbb; }
-  .canva { position: relative; width: 100%; padding-top: 129.4118%; margin-top: 14px; overflow: hidden; }
-  .canva iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  nav button { display: flex; align-items: center; gap: 6px; background: none; border: 0; padding: 0; font: inherit; color: #ffd21f; cursor: pointer; }
+  .canva { position: relative; width: 100%; height: min(129.4118vw, calc(100dvh - 140px)); max-height: 828px; margin-top: 14px; overflow: hidden; background: #000; }
+  .canva iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; transition: opacity .3s; }
+  .canva.ready iframe { opacity: 1; }
+  .loader { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: #ffd21f; font-size: 14px; transition: opacity .3s; }
+  .loader img { border-radius: 50%; animation: pulse 1.2s ease-in-out infinite; }
+  .canva.ready .loader { opacity: 0; pointer-events: none; }
+  @keyframes pulse { 50% { transform: scale(.9); opacity: .6; } }
+  .close { display: none; }
+  .canva.full { position: fixed; inset: 0; z-index: 50; height: 100dvh; max-height: none; margin: 0; }
+  .canva.full .close { display: block; position: absolute; top: 10px; right: 10px; z-index: 2; width: 40px; height: 40px; border: 0; border-radius: 50%; background: #ffd21f; color: #111; font-size: 18px; font-weight: 700; cursor: pointer; }
+  .hint { margin: 8px 0 0; font-size: 13px; }
   .order { position: sticky; bottom: 12px; display: block; margin: 12px 16px; padding: 14px; border-radius: 12px; background: #ffd21f; color: #111827; font-weight: 700; text-align: center; text-decoration: none; }
 </style>

@@ -1,9 +1,9 @@
 ---
 import GoogleAnalytics from '../../components/GoogleAnalytics.astro';
 
-const dir = '/generated/menus/santo-antojo';
-const sections = ['Sushi', 'Sushi y handrolls', 'Completos', 'Sándwich', 'Desayunos y bebidas'];
-const pages = sections.map((name, i) => ({ name, src: `${dir}/menu-santo-antojo-2026-12-${i + 1}.jpg` }));
+// El menú vive en Canva (cuenta clicktap.ventas): al editarlo allí, esta página se actualiza sola.
+const canvaView = 'https://www.canva.com/design/DAHd_4kdHis/oP39gHw_5qy44EnJkUzDDw/view';
+const ogImage = '/generated/menus/santo-antojo/menu-santo-antojo-2026-12-1.jpg';
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
 ---
 
@@ -20,7 +20,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
     <link rel="canonical" href={canonicalUrl} />
     <meta property="og:title" content="Menú | Santo Antojo" />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:image" content={new URL(pages[0].src, canonicalUrl)} />
+    <meta property="og:image" content={new URL(ogImage, canonicalUrl)} />
     <meta property="og:type" content="website" />
   </head>
   <body>
@@ -30,17 +30,14 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#ffd21f" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
           Volver
         </a>
-        <a href={`${dir}/menu-santo-antojo-2026-12.pdf`} download="Menu Santo Antojo.pdf">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#ffd21f" stroke-width="2" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
-          Descargar PDF
+        <a href={canvaView} target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#ffd21f" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" /></svg>
+          Ver en pantalla completa
         </a>
       </nav>
-      <p>Toca una hoja para ampliarla.</p>
-      {pages.map((page, i) => (
-        <a href={page.src} target="_blank">
-          <img src={page.src} alt={`Menú de Santo Antojo: ${page.name}`} width="1428" height="1848" loading={i ? 'lazy' : 'eager'} />
-        </a>
-      ))}
+      <div class="canva">
+        <iframe src={`${canvaView}?embed`} title="Menú de Santo Antojo" loading="eager" allowfullscreen allow="fullscreen"></iframe>
+      </div>
       <a class="order" href="https://wa.me/56920414643" target="_blank" rel="noopener noreferrer">Pedir por WhatsApp</a>
     </main>
   </body>
@@ -53,6 +50,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
   nav a { display: flex; align-items: center; gap: 6px; color: #ffd21f; }
   svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   p { text-align: center; font-size: 14px; color: #bbb; }
-  img { display: block; width: 100%; height: auto; }
+  .canva { position: relative; width: 100%; padding-top: 129.4118%; margin-top: 14px; overflow: hidden; }
+  .canva iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .order { position: sticky; bottom: 12px; display: block; margin: 12px 16px; padding: 14px; border-radius: 12px; background: #ffd21f; color: #111827; font-weight: 700; text-align: center; text-decoration: none; }
 </style>
